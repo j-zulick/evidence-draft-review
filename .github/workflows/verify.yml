@@ -1,0 +1,66 @@
+name: Verify and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish_commit:
+        description: Full main SHA to publish as v0.1.0 (blank verifies only)
+        type: string
+        required: false
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify evidence-draft-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+      - name: Rebuild and test
+        run: |
+          npm run build
+          git diff --exit-code
+          npm test
+      - name: Import and execute the inactive workflow
+        run: bash tools/verify-n8n.sh "$RUNNER_TEMP/verification-receipt.json"
+      - name: Package the tested checkout
+        run: |
+          git archive --format=tar --prefix=evidence-draft-review/ HEAD | gzip -n > "$RUNNER_TEMP/evidence-draft-review-0.1.0.tar.gz"
+          cd "$RUNNER_TEMP"
+          sha256sum evidence-draft-review-0.1.0.tar.gz verification-receipt.json > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verified-release
+          path: |
+            ${{ runner.temp }}/evidence-draft-review-0.1.0.tar.gz
+            ${{ runner.temp }}/verification-receipt.json
+            ${{ runner.temp }}/SHA256SUMS
+
+  release:
+    name: Publish and verify public release
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_commit != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: release-v0.1.0
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: verified-release
+          path: release-assets
+      - name: Verify the draft and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_COMMIT: ${{ inputs.publish_commit }}
+        run: bash tools/release.sh release-assets
