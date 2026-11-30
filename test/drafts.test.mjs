@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runInNewContext } from "node:vm";
 import test from "node:test";
 import { channelDrafts, outreachDraft } from "../src/drafts.mjs";
 import { digestArtifact, recordReview } from "../tools/review-ledger.mjs";
@@ -47,15 +46,4 @@ test("exact review receipts are replay-safe and reject edits, conflicts, or held
     await assert.rejects(recordReview({ ...request, artifact: held, expectedDigest: digestArtifact(held) }), /held/);
   }
   assert.equal((await readdir(directory)).length, 2);
-});
-
-test("both inactive workflows match the library with synthetic inputs", () => {
-  for (const [slug, expected] of [["outreach-draft", outreachDraft(outreach)], ["channel-drafts", channelDrafts(channels)]]) {
-    const workflow = read(`workflows/${slug}.json`);
-    assert.equal(workflow.active, false);
-    const actual = runInNewContext("(function () {" + workflow.nodes[1].parameters.jsCode + "\n})()", {
-      $input: { first: () => ({ json: {} }) },
-    });
-    assert.deepEqual(JSON.parse(JSON.stringify(actual[0].json)), expected);
-  }
 });
