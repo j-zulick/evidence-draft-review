@@ -20,6 +20,8 @@ Supply `outreach`, `channels`, or both, using the included fixture shapes. Save 
 - Keep a ready sibling when the other workflow is held. The coordinator returns a canonical SHA-256 for each ready artifact and marks it pending human review.
 - The local review ledger records an explicit approve or hold decision. Replays return the existing receipt. An edited artifact requires a new digest.
 
+[Case study: one draft from hold to ready-to-review](docs/case-study-hold-to-ready.md) walks a held channel draft through added evidence to a synthetic-reviewer approval. Receipts follow the [`local-artifact-review/1` schema](docs/schema/local-artifact-review-1.schema.json); see the [example receipt](docs/examples/local-artifact-review-1.example.json).
+
 ## Agent runtime and MCP
 
 A Node.js coordinator dispatches named worker roles with at most four active workers and a fixed role and time budget. Receipts include the input digest, planning order, per-worker outcome and output digest, and final result digest. Worker threads separate execution contexts for trusted built-in tools.

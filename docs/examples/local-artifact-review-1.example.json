@@ -1,0 +1,8 @@
+{
+  "schema": "local-artifact-review/1",
+  "artifact_sha256": "8804db2fb6c9bb586a0de4b9e97b108d9b8234dedce37197ed42b102ae1a2c02",
+  "revision": "r2",
+  "decision": "approve",
+  "reviewer": "synthetic-reviewer",
+  "observed_at": "2026-12-04T12:00:00.000Z"
+}

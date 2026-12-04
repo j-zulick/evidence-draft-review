@@ -1,0 +1,97 @@
+{
+  "outreach": {
+    "revision": "r1",
+    "recipient": "Editorial reviewer",
+    "subject": "A source for the inspection reference",
+    "evidence": {
+      "scope": "atlas-2025",
+      "topic": "inspection",
+      "question": "inspect mirror fasteners",
+      "feeds": [
+        {
+          "schema": "evidence-feed/1",
+          "source_id": "sample-manual",
+          "records": [
+            {
+              "id": "inspection",
+              "scope": "atlas-2025",
+              "kind": "reference",
+              "title": "inspection",
+              "text": "Inspect the mirror fasteners after removing the storage cover.\nConfirm the mirror alignment using the test marker.",
+              "url": "https://docs.example/case-study/inspection",
+              "observed_at": "2026-11-24T12:00:00Z",
+              "topics": [
+                "inspection"
+              ]
+            },
+            {
+              "id": "lights",
+              "scope": "atlas-2025",
+              "kind": "reference",
+              "title": "lights",
+              "text": "An amber test lamp indicates that transport mode is enabled.",
+              "url": "https://docs.example/case-study/lights",
+              "observed_at": "2026-11-24T12:00:00Z",
+              "topics": [
+                "signals"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "channels": {
+    "brief": {
+      "title": "Inspection reference refresh",
+      "revision": "r1",
+      "sections": [
+        {
+          "heading": "Inspection",
+          "request": {
+            "scope": "atlas-2025",
+            "topic": "inspection",
+            "question": "inspect mirror fasteners",
+            "feeds": [
+              {
+                "schema": "evidence-feed/1",
+                "source_id": "sample-manual",
+                "records": [
+                  {
+                    "id": "wrong-model",
+                    "scope": "atlas-2024",
+                    "kind": "reference",
+                    "title": "wrong model",
+                    "text": "Inspect the mirror fasteners after removing the storage cover.",
+                    "url": "https://docs.example/case-study/wrong-model",
+                    "observed_at": "2026-11-24T12:00:00Z",
+                    "topics": [
+                      "inspection"
+                    ]
+                  },
+                  {
+                    "id": "lights",
+                    "scope": "atlas-2025",
+                    "kind": "reference",
+                    "title": "lights",
+                    "text": "An amber test lamp indicates that transport mode is enabled.",
+                    "url": "https://docs.example/case-study/lights",
+                    "observed_at": "2026-11-24T12:00:00Z",
+                    "topics": [
+                      "signals"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "channels": [
+      "web",
+      "newsletter",
+      "social"
+    ]
+  }
+}
