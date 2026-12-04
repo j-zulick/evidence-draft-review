@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/j-zulick/evidence-draft-review/blob/main/docs/schema/local-artifact-review-1.schema.json",
+  "title": "local-artifact-review/1 receipt",
+  "description": "One review decision written by tools/review-ledger.mjs. The file is named <artifact_sha256>.json, so one exact artifact has at most one receipt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "artifact_sha256", "revision", "decision", "reviewer", "observed_at"],
+  "properties": {
+    "schema": { "const": "local-artifact-review/1" },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the artifact's canonical JSON (keys sorted). Any edit to the artifact changes it."
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Content revision copied from the reviewed artifact."
+    },
+    "decision": { "enum": ["approve", "hold"] },
+    "reviewer": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9-]{0,63}$",
+      "description": "Reviewer label supplied by the caller. The ledger records the label; it does not authenticate a person."
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC time the first matching decision was recorded. Identical replays return the original value."
+    }
+  }
+}
