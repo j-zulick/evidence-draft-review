@@ -1,0 +1,16 @@
+{
+  "name": "evidence-draft-review",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node tools/demo.mjs",
+    "build": "node --check tools/agent.mjs",
+    "test": "node --test",
+    "agent": "node tools/agent.mjs",
+    "mcp": "node tools/agent.mjs --mcp"
+  }
+}
