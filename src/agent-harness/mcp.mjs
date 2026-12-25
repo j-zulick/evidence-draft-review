@@ -28,7 +28,7 @@ async function* readLines(stream) {
 }
 
 export async function serveMcp(workflow) {
-  const serverInfo = { name: workflow.name, version: "0.2.0" };
+  const serverInfo = { name: workflow.name, version: "0.2.1" };
   const capabilities = { tools: {} };
   const tool = {
     name: workflow.toolName,

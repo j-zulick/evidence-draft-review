@@ -3,8 +3,8 @@ set -euo pipefail
 
 repo=$GITHUB_REPOSITORY
 sha=$GITHUB_SHA
-tag=v0.2.0
-archive=evidence-draft-review-0.2.0.tar.gz
+tag=v0.2.1
+archive=evidence-draft-review-0.2.1.tar.gz
 assets=$1
 files=("$archive" verification-receipt.json SHA256SUMS)
 expected_assets=$(printf '%s\n' "${files[@]}" | jq -R . | jq -sc sort)
@@ -27,7 +27,7 @@ releases=$(gh api --paginate "repos/$repo/releases" |
   jq -sc --arg tag "$tag" '[.[][] | select(.tag_name == $tag)]')
 if [[ "$(jq length <<< "$releases")" == 0 ]]; then
   test -z "$(git ls-remote origin "refs/tags/$tag")"
-  gh release create "$tag" --repo "$repo" --target "$sha" --title 0.2.0 --draft \
+  gh release create "$tag" --repo "$repo" --target "$sha" --title 0.2.1 --draft \
     --notes-file CHANGELOG.md "${asset_paths[@]}"
 else
   test "$(jq length <<< "$releases")" = 1

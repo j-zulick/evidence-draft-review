@@ -30,15 +30,15 @@ jobs:
         run: |
           node tools/agent.mjs > "$RUNNER_TEMP/verification-receipt.json"
           node -e 'const r = require(process.argv[1]); if (r.result === null || !r.trace.length) process.exit(1)' "$RUNNER_TEMP/verification-receipt.json"
-          git archive --format=tar --prefix=evidence-draft-review/ HEAD | gzip -n > "$RUNNER_TEMP/evidence-draft-review-0.2.0.tar.gz"
+          git archive --format=tar --prefix=evidence-draft-review/ HEAD | gzip -n > "$RUNNER_TEMP/evidence-draft-review-0.2.1.tar.gz"
           cd "$RUNNER_TEMP"
-          sha256sum evidence-draft-review-0.2.0.tar.gz verification-receipt.json > SHA256SUMS
+          sha256sum evidence-draft-review-0.2.1.tar.gz verification-receipt.json > SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-release
           if-no-files-found: error
           path: |
-            ${{ runner.temp }}/evidence-draft-review-0.2.0.tar.gz
+            ${{ runner.temp }}/evidence-draft-review-0.2.1.tar.gz
             ${{ runner.temp }}/verification-receipt.json
             ${{ runner.temp }}/SHA256SUMS
 
@@ -50,7 +50,7 @@ jobs:
     permissions:
       contents: write
     concurrency:
-      group: release-v0.2.0
+      group: release-v0.2.1
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
